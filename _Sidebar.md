@@ -1,10 +1,10 @@
 ## 简体中文
 * [简介](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_intro)
 ### 入门
-* [路径](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_config)
+* [路径](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_path)
 * [原理](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_principle)
 ### 配置
-* [配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_config)
+* [配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs)
     * [调试模式](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_debug_mode)
     * [补丁文件（模块）](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_patch)
 ### 语法
@@ -18,7 +18,7 @@
 ## English
 * [Introduction](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_intro)
 ### Getting Started
-* [Path](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_config)
+* [Path](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_path)
 * [Principle](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_principle)
 ### Configs
 * [Config File](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_configs)
