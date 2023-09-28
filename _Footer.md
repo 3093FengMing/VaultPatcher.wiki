@@ -1,1 +1,0 @@
-Welcome to VaultPatcher's Wiki and review the **content on the right**
