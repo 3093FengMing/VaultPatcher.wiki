@@ -5,7 +5,6 @@
 * [原理](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_principle)
 ### 配置
 * [配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs)
-    * [调试模式](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_debug_mode)
 * [补丁文件（模块）](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_patch)
 ### 语法
 * [动态替换](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_dynamic_replace)
@@ -22,7 +21,6 @@
 * [Principle](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_principle)
 ### Configs
 * [Config File](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_configs)
-    * [Debug Mode](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_debug_mode)
 * [Patch (Module)](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_patch)
 ### Syntax
 * [Dynamic Replce](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_dynamic_replace)
