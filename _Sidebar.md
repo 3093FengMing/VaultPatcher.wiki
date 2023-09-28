@@ -6,10 +6,6 @@
 ### 配置
 * [配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs)
 * [补丁文件（模块）](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_patch)
-### 语法
-* [动态替换](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_dynamic_replace)
-* [键值对](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_pairs)
-* [目标类](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_target_class)
 ### 信息
 * [关于我们](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_about)
 
@@ -22,9 +18,5 @@
 ### Configs
 * [Config File](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_configs)
 * [Patch (Module)](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_patch)
-### Syntax
-* [Dynamic Replce](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_dynamic_replace)
-* [Key-value Pairs](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_pairs)
-* [Target Class](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_target_class)
 ### Information
 * [About Us](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_about)
