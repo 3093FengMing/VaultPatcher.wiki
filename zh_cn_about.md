@@ -1,12 +1,12 @@
-## 社区
+# 社区
 
 你可以在以下链接中寻求帮助：
 
 [Discord](https://discord.gg/RQJZKF24rB)
 
-[QQ](https://qm.qq.com/cgi-bin/qm/qr?k=tmdXi2i16eV-OBTbuxz5mW-8uZ4txkZt)、
+[QQ](https://qm.qq.com/cgi-bin/qm/qr?k=tmdXi2i16eV-OBTbuxz5mW-8uZ4txkZt)
 
-## 贡献
+# 贡献
 
 主作者：FengMing([github](https://github.com/3093FengMing), [爱发电](https://afdian.net/a/fengming3093))
 
