@@ -6,6 +6,9 @@
 ### 配置
 * [配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs)
 * [补丁文件（模块）](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_patch)
+### 实战
+* [定位目标类](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_locate)
+* [模组源码](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_source)
 ### 信息
 * [关于我们](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_about)
 
@@ -18,5 +21,8 @@
 ### Configs
 * [Config File](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_configs)
 * [Patch File (Module)](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_patch)
+### Training
+* [Locate Target](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_locate)
+* [Source Code](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_source)
 ### Information
 * [About Us](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_about)
