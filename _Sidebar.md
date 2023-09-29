@@ -17,6 +17,6 @@
 * [Principle](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_principle)
 ### Configs
 * [Config File](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_configs)
-* [Patch (Module)](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_patch)
+* [Patch File (Module)](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_patch)
 ### Information
 * [About Us](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_about)
