@@ -9,6 +9,8 @@
 ### 实战
 * [模组源码](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_source)
 * [定位目标类](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_locate)
+* [提取正确的key](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_key)
+* [更精确的匹配](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_precise)
 ### 信息
 * [关于我们](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_about)
 
