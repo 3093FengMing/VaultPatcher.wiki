@@ -7,8 +7,8 @@
 * [配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs)
 * [补丁文件（模块）](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_patch)
 ### 实战
-* [定位目标类](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_locate)
 * [模组源码](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_source)
+* [定位目标类](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_locate)
 ### 信息
 * [关于我们](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_about)
 
