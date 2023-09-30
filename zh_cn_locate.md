@@ -24,7 +24,7 @@
 
 PS：如果一个java文件含有多个要汉化的字符串，可以这样填：
 ```json
-{
+  {
     "target_class": {
       "name": "com.coldspell.xpcoins.world.ModEntitySpawns",
       "method": ""
@@ -32,7 +32,9 @@ PS：如果一个java文件含有多个要汉化的字符串，可以这样填�
     "pairs": [
         {
             "key": "key1",
-            "value": "value1",
+            "value": "value1"
+        },
+        {
             "key": "key2",
             "value": "value2"
         }
