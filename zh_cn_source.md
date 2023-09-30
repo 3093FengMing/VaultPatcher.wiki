@@ -1,6 +1,6 @@
 # 实战部分一：获取模组源代码
 
-首先，获取要汉化的模组源代码，是用来提取要汉化的硬编码的前提，提取的章节在下一章“[定位目标类](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_locate)”中讲。
+首先，获取要汉化的模组源代码，是用来提取要汉化的硬编码的前提，提取的`key`的部分在下一章“[定位目标类](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_locate)”中讲。
 
 ## 提取源代码所需工具及环境
 
