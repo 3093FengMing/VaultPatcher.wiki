@@ -7,7 +7,7 @@
 * 反编译工具：IDEA 的 `java-decompiler`(推荐) 或 [jadx](https://github.com/skylot/jadx)（jadx不会在这里教，自己看资料用，[教程链接](https://blog.csdn.net/weixin_39142112/article/details/80356244)）
 
 
-* 环境：`JDK17`或`java8`（并配置[JAVAHOME](https://blog.csdn.net/MrsHorse/article/details/82695353)）
+* 环境：`JDK17`或`jAVA8`（并配置[JAVA_HOME](https://blog.csdn.net/MrsHorse/article/details/82695353)）
 
 ## java-decompiler 反编译
 
