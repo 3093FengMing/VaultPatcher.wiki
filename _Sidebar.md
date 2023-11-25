@@ -14,7 +14,7 @@
 ### 信息
 * [关于我们](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_about)
 ### 相关阅读文本
-* [更精确的匹配](https://www.bilibili.com/read/cv25718860)
+* [B站-Byf的笔记·上](https://www.bilibili.com/read/cv25718860)
 
 ## English
 * [Introduction](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_intro)
