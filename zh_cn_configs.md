@@ -1,5 +1,7 @@
 # 配置文件
+
 配置文件的内容应该如下所示：
+
 ```json
 {
   "mods": [
@@ -9,11 +11,13 @@
   "apply_mods": [],
   "debug_mode": {
     "is_enable": true,
-    "output_format": "<source> -> <target> in <class>",
+    "use_cache": true,
+    "output_format": "<source> -> <target> in <class> [<ordinal>]",
     "output_mode": 0
   }
 }
 ```
+
 接下来，我们会一个个介绍这些键以及它们对应的值的意义。
 
 ## 模块（mods）
@@ -48,10 +52,13 @@
 其中的`output_mode`是一个整数，目前有且仅有两个值`1`和`0`。当被设为`1`时，无论该替换是否成功，都会输出一次调试信息；当被设为`0`时，只有当替换成功时（原值不等于替换后的值），才会输出调试信息。
 
 调试信息由`output_format`决定，输出时其中的占位符（用尖括号括起来的）将被替换为指定的值。
-占位符详情见下表
+占位符详情见下表：
+
 * `<source>` 代表原值，即原先的文本。
 * `<target>` 代表替换后的值。
 * `<method>` 代表该替换是使用哪种方法，以`ASMTransform`开头的为`ASM`替换，否则则是`Font/TextComponent`的类名加方法名，意味着这是动态替换。
 * `<class>` 代表该替换是在哪个/些类中进行替换，如果是动态替换，那么他会输出当前的堆栈，否则则是原值所在的类。
 * `<info>` 代表替换时，当前的`TranslationInfo`，它包含`pairs`和`target_class`信息。
+* `<ordinal>` 代表此替换操作的**操作序数**（仅在使用ASM替换下，动态替换没有）
 
+`use_cache`决定VP是否优先使用已缓存替换后的缓存类文件，设为`true`以开启优先使用。
