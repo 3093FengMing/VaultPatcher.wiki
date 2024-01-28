@@ -24,11 +24,11 @@
 
 翻译信息包含如下内容
 
-* `pairs`，数组，代表该翻译信息的键值对数组，本质上是一个`HashMap`。数组中可以有若个键值对，每个键值对包含`key`和`value`两个键，分别代表`原值`和`替换后的值`，在替换时从`key`映射到`value`。
+* `pairs`，数组，代表该翻译信息的键值对数组，本质上是一个`Map`。数组中可以有若个键值对，每个键值对包含`key`和`value`两个键，分别代表`原值`和`替换后的值`，在替换时从`key`映射到`value`。
 
     对于每个`value`，如果该补丁是动态替换，并且`value`的首字母是`@`，那么该键值对属于半匹配键值对，会替换整个字符串中与`value`的值相匹配的**部分**内容；如果`value`的首字母不是`@`，则该键值对属于全匹配键值对，那么要保证整个字符串与`value`的值相匹配。
 
-    对于对于半匹配键值对，VP会从其中找到符合条件的键值对，将与`key`匹配的部分字符串替换为`value`（去掉首字母`@`的）；对于全匹配键值对，直接将与`key`匹配的整个字符串替换为`value`。如果要表示首字母为`@`的`value`，那么请写成`@@`的形式。
+    对于半匹配键值对，VP会从其中找到符合条件的键值对，将与`key`匹配的部分字符串替换为`value`（不含首字母`@`）；对于全匹配键值对，直接将与`key`匹配的整个字符串替换为`value`。如果要表示首字母为`@`的`value`，那么请写成`@@`的形式。
 
     如果你的`pairs`仅有一个键值对，那么你可以不需要使用`pairs`，转而变为`key`和`value`。
 
@@ -36,25 +36,29 @@
 
     1. `name`代表将被替换的文本所在的类的类名（不含.java或.class）。如果在`ASM`模式下，那么它必须有一个值，否则替换不会生效，如果是在`动态替换`模式下，那么它可以被省略。
 
-    2. `method`代表将被替换的文本所在的方法，如果是字段，那么请忽略它。`method`不考虑方法重载的问题，只要是与该值相等的方法名均会进行替换。
+    2. `method`代表将被替换的文本所在的方法，如果是字段，那么请忽略它。`method`不考虑方法重载的问题，只要是与该值相等的方法名均会进行替换。（可选）
 
-    3. `local`代表将要被替换的文本是谁的方法返回值或局部变量，这适用于一些仅在运行时得知具体值的场景下,以`首字母`+`目标对象`为填写标准。（注意，局部变量包括参数，整个`local`可以被省略）
+    3. `local`代表将要被替换的文本是谁的方法返回值或局部变量，这适用于一些仅在运行时得知具体值的场景下，以`标志+目标`为填写标准。（仅`ASM`模式，可选）
 
-       * 如果`首字母`为`M`，那么`目标对象`是将要替换被调用的方法名的返回值，比如`XXXX.getName()`的`getName()`的结果将被检测并替换。(示范：`MgetName`)
+       * 方法调用：如果`标志`为`M`，那么`目标`是将要替换的方法的名称。
 
-         代码逻辑：把`name.method()`包装成`__vp_replace(name.method())`,实现对`name.method()`的返回值的替换。
+         代码逻辑：替换一个方法的返回值，`name.method(); -> vp_replace(name.method());`。
 
-       * 如果`首字母`为`V`，那么`目标对象`是将要替换该方法体内局部变量的名称。
+       * 局部变量：如果`标志`为`V`，那么`目标`是将要替换该方法体内局部变量（局部变量包括实参）的名称。
 
-       * 如果`首字母`为`R`，那么`目标对象`是将要替换**方法体里面**的返回值,比如`return this.name`。(示范：`Rm_7912_`,这里`m_7912_`是方法体的名字，方法体包含前面那个return的代码)
+         代码逻辑：在写入与读取前替换，`this.name = lname; -> this.name = vp_replace(lname);`、`lname = anotherName; -> lname = vp_replace(anotherName);`
 
-         代码逻辑：`return this.name`改为`return __vp_replace(this.name)`,就是说，将`name`这个变量名给代替掉。
+       * 方法返回：如果`标志`为`R`，那么`目标`是将要替换的方法的名称。
 
-         PS:这里的`this.name`等类的变量名，VP是替换一整个，比如`this.name().toLowerCase(Locale.ROOT)`->`__vp_replace(this.name().toLowerCase(Locale.ROOT))`
+         代码逻辑：替换该方法体内的返回值，`return var; -> return vp_replace(var);`。
 
-       * 如果`首字母`为`G`，那么`目标对象`是将要替换是字段，也就是针对**全局变量**的（全局变量指类里面的‘类变量’或者叫‘字段’）
+       * 全局变量：如果`标志`为`G`，那么`目标`是将要替换是字段的名称。
 
-    4. `ordinal`代表此替换操作的**操作序数**，不与这个匹配的数字，VP不会替换，最大限度的缩小替换范围（仅`ASM`模式）
+         代码逻辑：与`标志`为`V`相同。
+
+    4. `ordinal`代表此替换操作的**操作序数**，不与这个匹配的数字，VP不会替换，最大限度的缩小替换范围（仅`ASM`模式，可选）
+    
+    对于多个`target_class`中需要用的同一个`pairs`的情况，可以转而使用`target_classes`。该值是一个数组，包含若干个`target_class`对象，每个`target_class`对象都会对应到该`pairs`.
 
 ## 示例
 
@@ -75,10 +79,10 @@
       "method": ""
     },
     "pairs": [
-        {
-            "key": " durability.",
-            "value": "点耐久。"
-        }
+      {
+        "key": " durability.",
+        "value": "点耐久。"
+      }
     ]
   },
   {
@@ -89,26 +93,48 @@
     "key": "[Drag onto gear to use]",
     "value": "[放在装备上以使用]"
   },
-    {
-        "target_class": {
-            "name": "iskallia.vault.gear.VaultGearRarity",
-            "method": "getDisplayName",
-            "local": "Mcapitalize"
-        },
-        "pairs": [
-            {
-                "key": "Scrappy",
-                "value": "破烂"
-            },
-            {
-                "key": "Common",
-                "value": "普通"
-            },
-            {
-                "key": "Rare",
-                "value": "稀有"
-            }
-        ]
-    }
+  {
+    "target_class": {
+      "name": "iskallia.vault.gear.VaultGearRarity",
+      "method": "getDisplayName",
+      "local": "Mcapitalize"
+    },
+    "pairs": [
+      {
+        "key": "Scrappy",
+        "value": "破烂"
+      },
+      {
+        "key": "Common",
+        "value": "普通"
+      },
+      {
+        "key": "Rare",
+        "value": "稀有"
+      }
+    ]
+  },
+  {
+    "target_classes": [
+      {
+        "name": "com.example.mod.SomethingClass",
+        "method": "doSomething",
+        "local": "Lsomething",
+        "ordinal": 209
+      },
+      {
+        "name": "com.example.mod.AnotherClass",
+        "method": "doAnotherSomething",
+        "local": "LAnothersomething",
+        "ordinal": 222
+      }
+    ],
+    "pairs": [
+      {
+        "key": "xxx",
+        "value": "xxx"
+      }
+    ]
+  }
 ]
 ```
