@@ -58,7 +58,7 @@
 
     4. `ordinal`代表此替换操作的**操作序数**，不与这个匹配的数字，VP不会替换，最大限度的缩小替换范围（仅`ASM`模式，可选）
     
-    对于多个`target_class`中需要用的同一个`pairs`的情况，可以转而使用`target_classes`。该值是一个数组，包含若干个`target_class`对象，每个`target_class`对象都会对应到该`pairs`.
+    对于多个`target_class`中需要用的同一个`pairs`的情况，可以转而使用`target_classes`。该值是一个数组，包含若干个`target_class`对象，每个`target_class`对象都会对应到该`pairs`。
 
 ## 示例
 
