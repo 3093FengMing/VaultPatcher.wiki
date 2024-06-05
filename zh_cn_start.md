@@ -4,7 +4,7 @@
 
 * 认准`Recaf`谢谢喵，[下载链接](https://www.coley.software/Recaf/)
 
-* 环境：`JDK17`或`jAVA8`（并配置[JAVA_HOME](https://blog.csdn.net/MrsHorse/article/details/82695353)）
+* 环境：`java8+`（并配置[JAVA_HOME](https://blog.csdn.net/MrsHorse/article/details/82695353)）
 
 ### 配置`Recaf`
 
