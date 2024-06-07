@@ -1,0 +1,46 @@
+# 实战部分二：提取一个正确`key`
+
+可能需要汉化的文本类型都是字符串，它们是用`" "`包起来的（不一定用它包起来的都是要汉化的），并且文本颜色在文本编辑器中也辨别度很高
+
+## 知识点
+
+* 知识点1：内容大量带`__`和`.`的都不用提取
+
+  **setRegistryName()** 注册名 该模组在游戏里的名字 不是你看的
+
+  **StringTextComponent()** 字符串文本组件 为该物品创建展示文字 这就是我们需要汉化的
+
+## 实列
+
+```java
+#需要汉化
+msg1 = TextFormatting.GRAY + "You need to wager an XP Coin in your Off Hand to play!";
+return new TextComponent("Loot Statue Options");
+player.m_6352_((new TextComponent("Bronze is no longer used to reroll bounties. Removed all existing bronze from your bounty table and placed in your inventory or dropped if your inventory is full.")).m_130940_(ChatFormatting.YELLOW), player.m_142081_());
+list.add(new StringTextComponent("§7Sonic The Hedgehog"));
+    public String getName() {
+        return "Mekanism Logic";
+    }
+#不需要汉化
+this.setRegistryName("cartridge_sonic_1");
+public static BasicItem VAULT_ROCK = new BasicItem(VaultMod.id("vault_rock"));
+CRYSTAL_SHARD_BENEVOLENT = new CrystalShardItem(VaultMod.id("shard_benevolent"), VAULT_MOD_GROUP, new MutableComponent[]{new TranslatableComponent("tooltip.the_vault.shard_benevolent")});
+```
+
+这里面将`" "`包起来的内容**就可以算一个**`key`:
+
+```txt
+§7You need to wager an XP Coin in your Off Hand to play!
+Loot Statue Options
+Bronze is no longer used to reroll bounties. Removed all existing bronze from your bounty table and placed in your inventory or dropped if your inventory is full.
+§7Sonic The Hedgehog
+Mekanism Logic
+```
+
+这就完成了对直接硬编码的字符串提取工作（这块有很多要摸索，欢迎进群讨论( • ̀ω•́ )✧）
+
+但是还有一些内容，它是在经过代码处理后显示的，这种不会给你直接硬编码的字符串拿去替换
+
+比如"vault_rock"，如果有代码调用它，转成“Vault Rock”，然后存在变量里或其他类型，这时候你就需要为`target_class`提供更详细的参数，就可以指向这个变量，然后替换这个变量里的内容
+
+第三章：[更精确的匹配](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_precise)
