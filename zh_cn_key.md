@@ -43,4 +43,39 @@ Mekanism Logic
 
 比如"vault_rock"，如果有代码调用它，转成“Vault Rock”，然后存在变量里或其他类型，这时候你就需要为`target_class`提供更详细的参数，就可以指向这个变量，然后替换这个变量里的内容
 
+## 获取完`key`之后就可以开始编写模块内容
+
+比如在“terrails/xnetgases/module/logic/XGLogicChannelModule”有：
+
+```java
+public class XGLogicChannelModule extends ChannelModule
+{
+    public String getID() {
+        return "mekanism.logic";
+    }
+    
+    public String getName() {
+        return "Mekanism Logic";
+    }
+......}
+```
+
+提取出来：
+
+```json
+  {
+    "t": {
+      "name": "terrails/xnetgases/module/slurry/SlurryChannelSettings"
+    },
+    "p": [
+      {
+        "k": "Slurry distribution mode",
+        "v": ""
+      }
+    ]
+  }
+```
+
+这里的“mekanism.logic”直接替换会报错奔溃，想要看怎么处理的可以前往配置存储地查看，[链接](https://github.com/KlparetlR/Vault-Patcher-Grocery-Store/blob/main/ModConfigs/patch/mcjtylib/1.20.1-1.16.5/Mcjtylib.json)
+
 第三章：[更精确的匹配](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_precise)
