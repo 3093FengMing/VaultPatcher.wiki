@@ -30,7 +30,7 @@ CRYSTAL_SHARD_BENEVOLENT = new CrystalShardItem(VaultMod.id("shard_benevolent"),
 这里面将`" "`包起来的内容**就可以算一个**`key`:
 
 ```txt
-§7You need to wager an XP Coin in your Off Hand to play!
+You need to wager an XP Coin in your Off Hand to play!
 Loot Statue Options
 Bronze is no longer used to reroll bounties. Removed all existing bronze from your bounty table and placed in your inventory or dropped if your inventory is full.
 §7Sonic The Hedgehog
