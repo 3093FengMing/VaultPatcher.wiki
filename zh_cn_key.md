@@ -70,7 +70,7 @@ public class XGLogicChannelModule extends ChannelModule
     "p": [
       {
         "k": "Slurry distribution mode",
-        "v": ""
+        "v": "XXX模式"
       }
     ]
   }
