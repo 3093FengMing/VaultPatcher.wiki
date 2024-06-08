@@ -4,7 +4,7 @@
 
 ## 所需工具及环境
 
-* 认准`Recaf`谢谢喵，[下载链接](https://www.coley.software/Recaf/)
+* 反编译工具：`Recaf`（认准`Recaf`谢谢喵），[下载链接](https://www.coley.software/Recaf/)
 
 * 环境：`java8+`（并配置[JAVA_HOME](https://blog.csdn.net/MrsHorse/article/details/82695353)）
 
@@ -42,7 +42,7 @@ Ps：如果后续反编译过程出现超时，可以尝试修改2个配置内�
 
     通俗的讲，就是用`name`告诉VP，你要替换的原文`k`在哪个类文件里，然后`v`是替换成什么。（`name`相当于文件地址）
 
-2. 找到你想汉化的 有硬编码的模组，首要确保lang汉化全了，再去记住这个字符串，包括大小写
+2. 找到你想汉化的有硬编码的模组，首要确保lang汉化全了，再去记住这个字符串，包括大小写
 
 3. 先加载一次VP
 
@@ -54,9 +54,9 @@ Ps：如果后续反编译过程出现超时，可以尝试修改2个配置内�
 
    VP的缓存文件夹：`<版本文件夹>\vaultpatcher\cache`
 
-   初次跑只有`config.json`，按照上面章节[配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs),先配置一下
+   初次跑只有`config.json`，按照上面章节[配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs)，配置一下
 
-   比如关掉优先读取缓存，在"mods"里面写一个参数（再跑一次游戏，就可以出现VP预制的模块内容）
+   比如关掉优先读取缓存，在`mods`里面写一个参数，再跑一次游戏，就可以出现VP预制的模块内容，该模块内容便于新手上手使用。
 
 ### 要用到的功能（定位目标类）
 
@@ -68,9 +68,9 @@ Ps：如果后续反编译过程出现超时，可以尝试修改2个配置内�
 
    在该字符串所在的类文件上，右键按`转到定义`，可以开始反编译，反编译后，你可以用`Ctrl+F`搜索你要的字符串，就可以开始提取硬编码了
 
-   在文件栏上，对这个类文件右键，按`复制路径`可以复制所在的根目录，类如`net/smile/item/AdamantitItem$Chestplate`
+   在文件栏上，对这个类文件右键，按`复制路径`可以复制所在的根目录，例如`net/smile/item/AdamantitItem$Chestplate`
 
-   这里的`/`可以改成`.`（VP都能读,但是`\`不可以，会转义），这就是模块中`name`的值了（有$的是子类，不要删）
+   这就是模块中`name`的值了，注意区分子类（VP支持两种路径分隔符：`/`和`.`，不论哪个VP都能正常读取）。
 
 ### 其他获取源代码的方式
 
