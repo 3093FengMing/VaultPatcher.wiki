@@ -78,4 +78,44 @@ public class XGLogicChannelModule extends ChannelModule
 
 这里的“mekanism.logic”直接替换会报错奔溃，想要看怎么处理的可以前往配置存储地查看，[链接](https://github.com/KlparetlR/Vault-Patcher-Grocery-Store/blob/main/ModConfigs/patch/mcjtylib/1.20.1-1.16.5/Mcjtylib.json)
 
+### 一个基于py语言的，方便编写配置的代码
+
+逻辑这么简单应该一眼就懂吧~ 不用我解释什么填数据
+
+```py
+import json,pyperclip
+def remove_duplicates(case_sensitive_list): # 去除重复内容
+    seen = set()
+    result = []
+    for item in case_sensitive_list:
+        lower_item = item
+        if lower_item not in seen:
+            seen.add(lower_item)
+            result.append(item)
+    return result
+
+name = "terrails/xnetgases/module/slurry/SlurryConnectorSettings"
+method = "createGui"
+keydata = [
+"Slurry extraction rate|(max ",
+"Slurry insertion rate|(max ",
+"Keep this amount of|slurry in tank",
+"Disable insertion if|slurry level is too high"
+]
+result = []
+for item in remove_duplicates(keydata):
+    result.append({"k": item, 'v': "※"+item})
+name = name.replace("\\",".").replace("/",".")
+output = {
+    "t": {
+        "name": name,
+        "method": method
+    },
+    "p": result
+}
+
+print(json.dumps(output, indent=4))
+pyperclip.copy(json.dumps(output, indent=4)) #复制到剪贴板
+``` 
+
 第三章：[更精确的匹配](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_precise)
