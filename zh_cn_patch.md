@@ -62,6 +62,8 @@
     
     对于多个`target_class`中需要用的同一个`pairs`的情况，可以转而使用`target_classes`。该值是一个数组，包含若干个`target_class`对象，每个`target_class`对象都会对应到该`pairs`。
 
+   注意：对于同一个类被多个翻译信息引用的情况，只有**最后被加载的翻译信息**会生效。
+
 Ps：此外，它们还有自己的首字母缩写名，分别为`key`->`k`、`value`->`v`、`target_class`->`t`、`name`->`n`、`method`->`m`、`local`->`l`、`pairs`->`p`、`target_glasses`->`s`、`ordinal`->`o`，这样你可以缩小文件的大小，VP一样可以读取它们。
 
 ## 示例
