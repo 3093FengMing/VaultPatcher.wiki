@@ -15,6 +15,8 @@
 ### 相关阅读文本
 * [B站-Byf的笔记·上](https://www.bilibili.com/read/cv25718860)
 * [B站-Byf的笔记·下](https://www.bilibili.com/read/cv25718873)
+* [B站-给普通玩家使用教程](https://b23.tv/Pfpm2BQ)
+
 
 ## English
 * [Introduction](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_intro)
