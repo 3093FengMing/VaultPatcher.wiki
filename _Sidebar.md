@@ -6,7 +6,8 @@
 ### 配置
 * [I18n](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_i18n)
 * [配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs)
-* [模块文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_patch)
+* [补丁文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_patch)
+* [模块文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_module)
 ### 实战
 * [准备工作+定位目标类](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_start)
 * [提取正确的key](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_key)
