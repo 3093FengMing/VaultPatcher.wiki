@@ -12,7 +12,8 @@
   "debug_mode": {
     "is_enable": true,
     "use_cache": true,
-    "output_format": "<source> -> <target> in <class> [<ordinal>]",
+    "export_class": false,
+    "output_format": "<source> -> <target> in <class> [<ordinal>] | <info>",
     "output_mode": 0
   }
 }
@@ -34,7 +35,7 @@
 ## 作用模组（apply mods）
 
 作用模组指定了有哪些模组中的类要将被替换，其中的每个字符串对应它在`mods`文件夹下的那个模组，不需要加入后缀名`.jar`。
-（注意，它是以文件名作为标准来搜索模组，而不是`modid`。）
+（注意，它是以文件名作为标准来搜索模组，而不是`modid`）
 它相当于遍历该模组的jar中的类，并将这些类添加到全局类中，但它的优先级高于全局类。
 
 这可能会导致资源浪费，并造成没必要的性能损耗，所以尽量不要使用它。该功能无法遍历`jar-in-jar`。
