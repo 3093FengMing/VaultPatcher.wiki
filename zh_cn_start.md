@@ -54,9 +54,9 @@ Ps：如果后续反编译过程出现超时，可以尝试修改2个配置内�
 
    VP的缓存文件夹：`<版本文件夹>\vaultpatcher\cache`
 
-   初次跑只有`config.json`，按照上面章节[配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs)，配置一下
+   初次跑只有`config.json`和一个`example.json`，按照上面章节[配置文件](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_configs)，配置一下
 
-   比如关掉优先读取缓存，在`mods`里面写一个参数，再跑一次游戏，就可以出现VP预制的模块内容，该模块内容便于新手上手使用。
+   比如关掉优先读取缓存，在`mods`里面写一个 模块名 ，再跑一次游戏，就可以出现VP预制的模块内容（example.json本身也有），该模块内容便于新手上手使用。
 
 ### 要用到的功能（定位目标类）
 
