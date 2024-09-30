@@ -45,10 +45,10 @@ Mekanism Logic
 
 ## 获取完`key`之后就可以开始编写模块内容
 
-比如在“terrails/xnetgases/module/logic/XGLogicChannelModule”有：
+比如在“terrails/xnetgases/module/logic/ChemicalLogicChannelModule”有：
 
 ```java
-public class XGLogicChannelModule extends ChannelModule
+public class ChemicalLogicChannelModule extends ChannelModule
 {
     public String getID() {
         return "mekanism.logic";
@@ -57,7 +57,8 @@ public class XGLogicChannelModule extends ChannelModule
     public String getName() {
         return "Mekanism Logic";
     }
-......}
+......
+}
 ```
 
 提取出来：
@@ -65,12 +66,14 @@ public class XGLogicChannelModule extends ChannelModule
 ```json
   {
     "t": {
-      "name": "terrails/xnetgases/module/slurry/SlurryChannelSettings"
+      "name": "terrails/xnetgases/module/logic/ChemicalLogicChannelModule",
+      "method": "",
+      "local": ""
     },
     "p": [
       {
-        "k": "Slurry distribution mode",
-        "v": "XXX模式"
+        "k": "Mekanism Logic",
+        "v": "Mek红石逻辑"
       }
     ]
   }
@@ -117,5 +120,7 @@ output = {
 print(json.dumps(output, indent=4))
 pyperclip.copy(json.dumps(output, indent=4)) #复制到剪贴板
 ``` 
+
+`keydata`那里可以搭配剪贴板软件使用（比如Ditto），可以做到一次性复制一大堆然后批量贴贴到里面，就是有时候要自己补`"`和`,`
 
 第三章：[更精确的匹配](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_precise)
