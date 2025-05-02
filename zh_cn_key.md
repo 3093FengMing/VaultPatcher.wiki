@@ -122,5 +122,3 @@ pyperclip.copy(json.dumps(output, indent=4)) #复制到剪贴板
 ``` 
 
 `keydata`那里可以搭配剪贴板软件使用（比如Ditto），可以做到一次性复制一大堆然后批量贴贴到里面，就是有时候要自己补`"`和`,`
-
-第三章：[更精确的匹配](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_precise)
