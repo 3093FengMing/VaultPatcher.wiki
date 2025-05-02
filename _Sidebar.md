@@ -11,7 +11,7 @@
 ### 实战（模块文件）
 * [准备工作+定位目标类](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_start)
 * [提取正确的key](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_key)
-* [高级用法（非字符串常量替换）by 醉冰茶](https://github.com/3093FengMing/VaultPatcher/blob/master/%E7%A1%AC%E7%BC%96%E7%A0%81%E6%B1%89%E5%8C%96VP%E7%BC%96%E5%86%99%E6%95%99%E7%A8%8B%20-%20%E9%86%89%E5%86%B0%E8%8C%B6.docx)
+* [高级用法（非字符串常量替换）by 醉冰茶](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_zbc)
 ### 信息
 * [关于我们](https://github.com/3093FengMing/VaultPatcher/wiki/zh_cn_about)
 ### 相关阅读文本
