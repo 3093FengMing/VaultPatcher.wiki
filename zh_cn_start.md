@@ -74,7 +74,7 @@ Ps：如果后续反编译过程出现超时，可以尝试修改2个配置内�
 
 ### 其他获取源代码的方式
 
-java-decompiler:[链接](https://github.com/3093FengMing/VaultPatcher/blob/master/README_PLUS.md#java-decompiler)（里面内含VP旧版本的机制，现在不适用，请选择性查看）
+java-decompiler:[链接](https://github.com/KlparetlR/Vault-Patcher-Grocery-Store/blob/main/README_PLUS.md#java-decompiler)（里面内含VP旧版本的机制，现在不适用，请选择性查看）
 
 它会直接反编译出源代码给你，然后解压源代码所在的文件夹到另一个文件夹，用vsc软件打开它，就可以全局搜索内容了
 
