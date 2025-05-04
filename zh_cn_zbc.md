@@ -45,7 +45,7 @@
 
 硬编码汉化基于VP的配置文件（`config`）完成，因此所有的翻译内容都是json文件。我们将mod源码（`.java`文件）和json文件以Markdown中的`代码块`表示，如下：
 
-```
+```java
 ## test.java
 
 // 第一行由##开头，用于区分文件名
@@ -185,7 +185,7 @@ System.out.printIn(“Hello world!”)
 
 当相同的键值对（待翻译文本）出现在多个类、或同一个类的多个方法、或同一个类的多个不同的变量或参数中时，我们可以在同一个翻译信息中使用多个`target_class`，这时需要换用`target_classes`，示例如下：
 
-```
+```json
 ## the_vault_vp.json
 
 {
@@ -236,7 +236,7 @@ System.out.printIn(“Hello world!”)
 
 `key`代表原文本，即反编译代码中出现的***完整String字符串内容***。注意必须是**完整**内容，示例如下：
 
-```
+```java
 ## DungeonDoorTileEntity.java
 
 ...
@@ -306,13 +306,13 @@ public static class Difficulty {
 作为硬编码文本，MC代码中有专门的类和/或方法将这些文本用于显示（称为`文本组件`），我们可以直接搜索这些类/方法来查找所有的硬编码项。
 
 游戏版本低于1.18时，一般使用如下方法：
-```
+```java
 new TextComponent(“Example Text”);
 ```
 因此，可以使用`类引用`搜索`TextComponent`类查找所有使用该方法创建的硬编码文本。
 
 游戏版本1.19+时，一般使用如下方法：
-```
+```java
 Component.literal(“Example Text”);
 ```
 因此，可以使用`成员引用`搜索，`所有者`为`Component`，`名称`为`m_237113_`，以查找所有使用该方法创建的硬编码文本。
@@ -351,7 +351,7 @@ iskallia/vault/block/BountyBlock
 
 有些情况下，文本位于当前文件（类）中定义的**内部类**中，因此当遇到内部类的情况时需额外注意，使用Recaf确认当前类是否定义了内部类，并查看要替换的文本实际位于哪个内部类中。示例如下：
 
-```
+```java
 ## DungeonDoorTileEntity.java
 
 package iskallia.vault.block.entity;
@@ -410,7 +410,7 @@ Recaf中也可在左侧文件列表中直接看出该类是否有内部类，仍
 
 我们以以下待替换文本为例：
 
-```
+```java
 ## ClassicListenersLogic.java
 
 public void initServer(VirtualWorld world, Vault vault) {
@@ -459,7 +459,7 @@ public void initServer(VirtualWorld world, Vault vault) {
 
 ## the_vault_vp.json
 
-...
+...json
 {
     "target_class": {
         "name": "iskallia.vault.core.vault.player.ClassicListenersLogic",
@@ -494,7 +494,7 @@ public void initServer(VirtualWorld world, Vault vault) {
 以上为一般情况。还有两种情况需要讨论。
 
 如果文本位于类的**构造方法**或**构造器**中，则`method`值为特殊的指定值。即类似于：
-```
+```java
 ## Example.java
 
 ...
@@ -536,7 +536,7 @@ private String modVersion = “1.0.0”; // 这种直接初始化全局变量值
 
 接下来，我们为上述用法提供示例。（宝藏猎人还是太全面了）
 
-```
+```java
 ## ResearchWidget.java
 
 ...
@@ -579,14 +579,14 @@ private void renderHover(PoseStack matrixStack, int mouseX, int mouseY, float pa
 
 对于：
 
-```
+```java
 conflicts.forEach((research) -> { // 当前类中第2个lambda
     tTip.add(FormattedCharSequence.m_13714_("- " + research.getName(), Style.f_131099_.m_131140_(ChatFormatting.RED)));
     // 这里调用了方法getName的返回值
 });
 ```
 我们的待替换文本是`getName`的返回值。这个类并不是我们当前所在的类，因此使用`M`来编写`local`：
-```
+```json
 {
     "name": "iskallia.vault.client.gui.screen.player.legacy.widget.ResearchWidget",
     "method": "lambda$renderHover$1",
@@ -596,7 +596,7 @@ conflicts.forEach((research) -> { // 当前类中第2个lambda
 对于下文中第3个`lambda`同理。
 
 对于：
-```
+```java
 String tTipRequirement = ModConfigs.SKILL_GATES.getGates().hasEitherSkillGate(this.getResearchName()) ? " any of" : "";
 // 构造局部变量tTipRequirement
 tTip.add(FormattedCharSequence.m_13714_("Requires" + tTipRequirement + ":", Style.f_131099_.m_131140_(ChatFormatting.RED)));
@@ -627,7 +627,7 @@ tTip.add(FormattedCharSequence.m_13714_("Requires" + tTipRequirement + ":", Styl
 ```
 
 对于：
-```
+```java
 private final String researchName; // 这是一个String类型的全局变量
 ...
 tTip.add(FormattedCharSequence.m_13714_(this.researchName, Style.f_131099_)); // 这里调用了全局变量researchName
@@ -636,14 +636,14 @@ tTip.add(FormattedCharSequence.m_13714_(this.researchName, Style.f_131099_)); //
 
 ```
 {
-"name": "iskallia.vault.client.gui.screen.player.legacy.widget.ResearchWidget",
-"method": "renderHover",
-"local": "GresearchName" // 使用G定位全局变量researchName
+  "name": "iskallia.vault.client.gui.screen.player.legacy.widget.ResearchWidget",
+  "method": "renderHover",
+  "local": "GresearchName" // 使用G定位全局变量researchName
 },
 ```
 
 还有一个R没有介绍，我们使用示例代码：
-```
+```java
 ## Example.java
 
 ...
@@ -656,7 +656,7 @@ public static String getName() {
 
 这种情况下，我们可以这样编写`local`：
 
-```
+```json
 {
     "name": "com.dricetea.examplemod.Example",
     "method": "getName",
@@ -674,7 +674,7 @@ public static String getName() {
 
 当我们真正执行前面编写的`local`时，我们发现游戏崩溃了。发生了什么？我们再回来看看这段代码：
 
-```
+```java
 ## ResearchWidget.java
 
 ...
@@ -760,7 +760,7 @@ private void renderHover(PoseStack matrixStack, int mouseX, int mouseY, float pa
 
 按照我们的反编译代码，我们应该会找到**3个**带有`ordinal`值的操作，我们需要的应该是**第一次**替换的结果，即：
 
-```
+```log
 ## latest.log
 
 ...
@@ -992,8 +992,8 @@ Rarity: 普通
 
 读取显示的文本的方法为：
 
-```
-## GroupListElement.json
+```java
+## GroupListElement.java
 
 ...
 public GroupListElement(ISpatial spatial, BestiaryScreen parentScreen) {
@@ -1030,8 +1030,8 @@ public GroupListElement(ISpatial spatial, BestiaryScreen parentScreen) {
 
 `GroupUtils`工具类主要方法如下：
 
-```
-## GroupUtils.json
+```java
+## GroupUtils.java
 
 ...
 public static List getEntityGroupNames() { // 这是读取文本的方法
@@ -1054,7 +1054,7 @@ public static Component getEntityName(EntityPredicate filter) { // 生成文本�
 
 然后是`formatLocationPathAsProperNoun`方法：
 
-```
+```java
 ## TextUtil.java
 
 ...
