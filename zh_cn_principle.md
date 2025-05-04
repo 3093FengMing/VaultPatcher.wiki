@@ -26,7 +26,7 @@ MinecraftForge提供了一个转换器服务，该服务用于开发者们开发
 
 在Forge中，他的工作原理是这样的：
 
-![Forge版中的工作原理](https://img1.imgtp.com/2023/09/29/yQqlr1Bh.png)
+![image](https://github.com/user-attachments/assets/ea1fdaab-cd3b-4c85-b4be-12890d9c261d)
 
 下文将重点介绍`VPTransformer`的内容。
 
