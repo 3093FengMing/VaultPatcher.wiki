@@ -2,7 +2,12 @@
 
 模块文件是一个数组，数组中包含若干的对象。
 
-第一个对象是且仅是[模块信息](#模块信息)。剩下的则是[翻译信息](#翻译信息)
+第一个对象是且仅是[模块信息](#模块信息)。剩下的则是[翻译信息](#翻译信息)。
+
+PS：**在1.4.5+2及以后的版本中，该格式被修改且不会兼容旧版！**
+本文会以`\*`标识1.4.5+2更新的内容，以`(已过期)`标识旧版内容。
+
+对于新版格式，你可以使用[M3MEMonster](https://github.com/M3MEMonster)编写的[格式转换器](https://gist.github.com/M3MEMonster/8bec22c78a14f640d48a50a8d1b3a38c)来进行快速地转换。
 
 ## 模块信息（ModuleInfo）
 
@@ -30,7 +35,45 @@
   * 对于半匹配键值对，VP会从其中找到符合条件的键值对，将与`key`匹配的部分字符串替换为`value`（不含首字母`@`）
   * 对于全匹配键值对，直接将与`key`匹配的整个字符串替换为`value`。如果要表示首字母为`@`的`value`，那么请写成`@@`的形式。
 
-  PS：如果你的`pairs`仅有一个键值对，那么你可以不需要使用`pairs`，转而变为`key`和`value`。如下面示范的第二个"target_class"所在位置
+  _(已过期)_ PS：如果你的`pairs`仅有一个键值对，那么你可以不需要使用`pairs`，转而变为`key`和`value`。如下面示范的第二个"target_class"所在位置。
+
+* `target_class`，数组，代表该翻译信息的目标类。（必选）
+
+  * 只填写类名称，不论在`ASM`模式还是`动态替换`模式下都必须存在。
+  * 作为数组，可以填写多个类名，替换时会在这些类中进行替换。
+    如果在其它翻译信息中有重复存在的类名，则该类会被替换两次。
+
+* `info`，对象，辅助定位类中的内容，与旧版的`target_class`类似。（可选）
+
+  1. `method`代表将被替换的文本所在的方法，如果是字段，那么请忽略它。VP不考虑方法重载的问题，只要是与该值相等的方法名均会进行替换。（可选）
+  2. `local`代表将要被替换的文本是哪个方法的返回值或局部变量的名称，这适用于一些仅在运行时得知具体值的场景下，形如`FT`。（仅`ASM`模式，可选）
+     下面列出`F`的所有取值。
+     * `M`：替换调用一个方法的返回值，`T`是将要替换的方法的名称。
+
+       例子：`local`为`MdoSomething`，那么相当于`name.doSomething(); -> vp_replace(name.doSomething());`。
+     * `V`：在一个变量读写时替换，`T`是将要替换该方法体内局部变量（包括实参）的名称。
+
+       例子：`local`为`VaHCS`，那么相当于`this.name = aHCS; -> this.name = vp_replace(aHCS);`、`aHCS = anotherName; -> aHCS = vp_replace(anotherName);`
+
+       _PS: `HCS`即`Hardcoded String`_
+
+     * `G`/`F`：在一个全局变量（字段）读写时替换，`T`是将要替换是全局变量（字段）的名称。
+
+       与`V`一致。
+
+     * `R`：替换该方法的返回值，`T`是将要替换的方法的名称。
+
+       例子：`local`为`RmethodName`，那么相当于在`methodName`这个方法中进行替换：`return var; -> return vp_replace(var);`。
+  3. `ordinal`代表要替换的指令在方法体所有指令中的索引，以1开始，具体数值可使用debug输出查看。
+     与当前指令不匹配的，VP不会替换，最大限度的缩小替换范围。（仅`ASM`模式，可选）
+     关于`ordinal`，新版中允许两种类型的输入：范围、整数
+     * 范围：形如`[A-B]`的字符串，其中`A`为起始指令索引（包含），`B`为结束指令索引（包含），如果`B`为`e`则为最后一条指令的索引。VP会尝试替换该范围内的所有指令。
+       例如，`[0-e]`相当于尝试替换全部指令，`[30-93]`相当于尝试替换第30到第93条指令，`[42-e]`相当于替换从第42到最后一条指令。
+     * 整数：精确包含该操作的索引，例如输入`24`，那么只会尝试替换第24条指令。
+
+<details>
+<summary>(已过期)部分旧版内容</summary>
+以下为旧版内容。
 * `target_class`，对象，代表该翻译信息的目标类，包含4个键：（必选）
 
   1. `name`代表将被替换的文本所在的类的类名。（在`ASM`模式下**必填**，否则替换不会生效；在`动态替换`模式下，那么它可以被省略，但至少要有一个空的`target_class`）
@@ -64,10 +107,8 @@
          F --> K["定位全局/字段变量"]
      ```
 
-     * PS.关于`R`和`M`的区别：
-
      <details>
-      <summary>点击展开逻辑说明</summary>
+     <summary>PS.关于`R`和`M`的区别：</summary>
 
      ```java
      public String renderUI() {
@@ -96,13 +137,45 @@
 
   对于多个`target_class`中需要用的同一个`pairs`的情况，可以转而使用`target_classes`。该值是一个数组，包含若干个`target_class`对象，每个`target_class`对象都会对应到该`pairs`。
 
-  注意：对于同一个类被多个翻译信息引用的情况，只有**最后被加载的翻译信息**会生效。
+</details>
 
-Ps：此外，它们还有自己的首字母缩写名，分别为`key`->`k`、`value`->`v`、`target_class`->`t`、`name`->`n`、`method`->`m`、`local`->`l`、`pairs`->`p`、`target_glasses`->`s`、`ordinal`->`o`，这样你可以缩小文件的大小，VP一样可以读取它们。
+  _(已过期)_ 此外，它们还有自己的首字母缩写名，分别为`key`->`k`、`value`->`v`、`target_class`->`t`、`name`->`n`、`method`->`m`、`local`->`l`、`pairs`->`p`、`target_glasses`->`s`、`ordinal`->`o`，这样你可以缩小文件的大小，VP一样可以读取它们。
+
+  此外，它们还有自己的首字母缩写名，分别为`target_class`/`target_glasses`->`t`/`s`、`method`->`m`、`local`->`l`、`ordinal`->`o`，这样你可以缩小文件的大小，VP一样可以读取它们。
 
 ## 示例
 
 下面是一个示例模块文件：
+
+```json
+[
+    {
+        "authors": "ME",
+        "name": "My Name",
+        "desc": "My Description",
+        "mods": "My Target Mods",
+        "dynamic": false,
+        "i18n": false
+    },
+    {
+        "target_class": ["com.example.mod.SomethingClass"],
+        "info": {
+            "method": "doSomething"
+            "local": "Vname",
+            "ordinal": 209
+        },
+        "pairs": [
+            {
+                "key":"Original Text",
+                "value":"Modified Text"
+            }
+        ]
+    }
+]
+```
+
+<details>
+<summary>(已过期)</summary>
 
 ```json
 [
@@ -178,3 +251,5 @@ Ps：此外，它们还有自己的首字母缩写名，分别为`key`->`k`、`v
   }
 ]
 ```
+
+</details>
