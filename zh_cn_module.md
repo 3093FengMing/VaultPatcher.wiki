@@ -142,9 +142,9 @@ _PS：**在1.4.5+2及以后的版本中，该格式被修改且不会兼容旧�
 
 </details>
 
-  _(已过期)_ 此外，它们还有自己的首字母缩写名，分别为`key`->`k`、`value`->`v`、`target_class`->`t`、`name`->`n`、`method`->`m`、`local`->`l`、`pairs`->`p`、`target_glasses`->`s`、`ordinal`->`o`，这样你可以缩小文件的大小，VP一样可以读取它们。
+  _(已过期)_ 此外，它们还有自己的首字母缩写名，分别为`key`->`k`、`value`->`v`、`target_class`->`t`、`name`->`n`、`method`->`m`、`local`->`l`、`pairs`->`p`、`target_classes`->`s`、`ordinal`->`o`，这样你可以缩小文件的大小，VP一样可以读取它们。
 
-  此外，它们还有自己的首字母缩写名，分别为`target_class`/`target_glasses`->`t`/`s`、`method`->`m`、`local`->`l`、`ordinal`->`o`，这样你可以缩小文件的大小，VP一样可以读取它们。
+  此外，它们还有自己的首字母缩写名，分别为`target_class`/`target_classes`->`t`/`s`、`method`->`m`、`local`->`l`、`ordinal`->`o`，这样你可以缩小文件的大小，VP一样可以读取它们。
 
 ## 示例
 
