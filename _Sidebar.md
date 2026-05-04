@@ -22,7 +22,7 @@
 
 ## English
 * [Introduction](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_intro)
-### Getting Started
+### Tutorial for Common Players
 * [Path](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_path)
 * [Principle](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_principle)
 ### Configs
