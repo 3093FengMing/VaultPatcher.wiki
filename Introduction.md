@@ -19,6 +19,14 @@ For json file replacing, VP has two modes: ASM(Default) and Dynamic. We will tal
 
 # Getting Start
 
+When VP runs for the first time, it registers `config.json` under `config/vaultpatcher_asm` as the VP configuration file and creates a `vaultpatcher` folder in the Minecraft root directory.
+
+`vaultpatcher\cache` is used to store cache files;
+`vaultpatcher\i18n` is used to store i18n language files;
+`vaultpatcher\modules is used to store json module files;
+`vaultpatcher\patch` is used to store class patches;
+`vaultpatcher\plugins` is used to store plugins;
+
 If you are a player who only want to use json modules or class patches made by others, then turn to _Tutorial for Common Players_.
 
 If you are a translator, a modpack developer or a player want to do some work, then turn to _Tutorial for Translators_.
