@@ -21,7 +21,7 @@
 
 
 ## English
-* [Introduction](https://github.com/3093FengMing/VaultPatcher/wiki/en_us_intro)
+* [Introduction](https://github.com/3093FengMing/VaultPatcher/wiki/Introduction)
 ### Tutorial for Common Players
 * [How to use it](https://github.com/3093FengMing/VaultPatcher/wiki/how-to-use-it)
 ### Configs
