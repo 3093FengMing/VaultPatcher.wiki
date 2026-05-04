@@ -25,7 +25,7 @@ When VP runs for the first time, it registers `config.json` under `config/vaultp
 
 `vaultpatcher\i18n` is used to store i18n language files;
 
-`vaultpatcher\modules is used to store json module files;
+`vaultpatcher\modules` is used to store json module files;
 
 `vaultpatcher\patch` is used to store class patches;
 
